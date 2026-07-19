@@ -83,7 +83,33 @@
       "availableChannel": {
         "@type": "ServiceChannel",
         "serviceUrl": "https://blenderizm.com/offer.html"
-      }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "56",
+        "bestRating": "5"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Verified Client" },
+          "reviewBody": "The work was done flawlessly and in record time. A highly competent, responsible, and attentive specialist who really knows his craft."
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Verified Client" },
+          "reviewBody": "Amazing to work with! Thank you so much for the beautiful photo corrections. Highly recommend!"
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Verified Client" },
+          "reviewBody": "Everything done perfectly. Professional approach, great communication."
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -246,6 +272,22 @@
   .software-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); padding: 16px 20px; border: 1px solid rgba(255,255,255,0.12); text-align: center; transition: all 0.3s; cursor: none; background: rgba(255,255,255,0.03); }
   .software-tag:hover { color: var(--neon-orange); border-color: rgba(255,106,0,0.3); background: rgba(255,106,0,0.04); }
 
+  #reviews { padding: 140px 8vw; position: relative; }
+  .reviews-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; margin: -40px 0 60px; }
+  .reviews-stat { display: flex; flex-direction: column; gap: 4px; }
+  .reviews-stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--neon-orange); line-height: 1; }
+  .reviews-stat-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .reviews-source-link { margin-left: auto; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; border-bottom: 1px solid rgba(255,106,0,0.4); padding-bottom: 2px; transition: color 0.3s, border-color 0.3s; }
+  .reviews-source-link:hover { color: var(--neon-orange); border-color: var(--neon-orange); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+  .review-card { padding: 32px; border-left: 1px solid rgba(255,106,0,0.2); background: rgba(255,255,255,0.01); transition: all 0.3s; display: flex; flex-direction: column; gap: 18px; }
+  .review-card:hover { background: rgba(255,106,0,0.03); border-left-color: rgba(255,106,0,0.5); }
+  .review-stars { color: var(--neon-orange); font-size: 0.9rem; letter-spacing: 3px; }
+  .review-quote { font-family: var(--font-body); font-size: 1.05rem; color: #ded8d0; line-height: 1.6; font-weight: 600; flex: 1; }
+  .review-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .review-project { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); opacity: 0.85; }
+  .review-date { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); white-space: nowrap; }
+
   #pipeline { padding: 140px 8vw; position: relative; }
   .pipeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 60px; }
   .pipeline-step { padding: 32px; border-left: 1px solid rgba(255,106,0,0.2); background: rgba(255,255,255,0.01); transition: all 0.3s; position: relative; }
@@ -294,6 +336,10 @@
   @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes floatHeadphones { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
 
+  @media (max-width: 1200px) {
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (max-width: 900px) {
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
@@ -304,6 +350,10 @@
     .btn { padding: 14px 28px; font-size: 0.75rem; }
     #services { padding: 100px 6vw; }
     .services-grid { grid-template-columns: 1fr; }
+    #reviews { padding: 100px 6vw; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-meta { gap: 28px; }
+    .reviews-source-link { margin-left: 0; }
     .gallery-grid { grid-template-columns: 1fr 1fr; }
     .gallery-item:first-child { grid-column: span 2; }
     .contacts-layout { grid-template-columns: 1fr; gap: 48px; }
@@ -342,6 +392,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#home" data-i18n="nav.home">Home</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#reviews" data-i18n="nav.reviews">Reviews</a></li>
       <li><a href="#pipeline" data-i18n="nav.pipeline">Pipeline</a></li>
       <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
       <li><a href="offer.html" data-i18n="nav.contact">Contact</a></li>
@@ -455,6 +506,113 @@
     <div class="software-tag reveal reveal-delay-2">Adobe Photoshop</div>
     <div class="software-tag reveal reveal-delay-3">Python (Automation)</div>
     <div class="software-tag reveal reveal-delay-4">3D Print Tools</div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section-glow" style="top:100px;left:-150px;"></div>
+  <div class="section-header reveal">
+    <div class="section-label" data-i18n="reviews.label">02.5 — What Clients Say</div>
+    <h2 class="section-title"><span data-i18n="reviews.title">CLIENT</span><br><em data-i18n="reviews.title_em">REVIEWS</em></h2>
+  </div>
+
+  <div class="reviews-meta reveal">
+    <div class="reviews-stat">
+      <span class="reviews-stat-num">5.0</span>
+      <span class="reviews-stat-label" data-i18n="reviews.stat_rating">Average Rating</span>
+    </div>
+    <div class="reviews-stat">
+      <span class="reviews-stat-num">56</span>
+      <span class="reviews-stat-label" data-i18n="reviews.stat_projects">Completed Projects</span>
+    </div>
+    <div class="reviews-stat">
+      <span class="reviews-stat-num">100%</span>
+      <span class="reviews-stat-label" data-i18n="reviews.stat_success">Success Rate</span>
+    </div>
+    <a href="https://freelancehunt.com/freelancer/topazonanton.html" target="_blank" rel="noopener" class="reviews-source-link" data-i18n="reviews.source_link">View all reviews on Freelancehunt →</a>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r1_quote">The work was done flawlessly and in record time. He didn't just complete the task well — he answered every question in detail, gave useful recommendations, and pointed out important nuances that will help going forward. A highly competent, responsible, and attentive specialist who really knows his craft. Fully satisfied and happy to recommend him to anyone who values professionalism and quality.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r1_project">3D Scan → 2D Cutting Pattern Conversion</span>
+        <span class="review-date">Jul 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r2_quote">Everything's great. Instant contact. Recommended.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r2_project">Blender 5.0 — Tutoring Session</span>
+        <span class="review-date">Jun 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r3_quote">Fast and high-quality work. Very grateful for the help!</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r3_project">Three Blender Tasks</span>
+        <span class="review-date">Jun 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-4">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r4_quote">Good work, fast turnaround. Thank you!</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r4_project">Skull-Shaped Brush Organizer (3D Print)</span>
+        <span class="review-date">Jun 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r5_quote">Excellent work — fast, on time, no delays, high quality.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r5_project">Hair Salon — Commercial Interior Design</span>
+        <span class="review-date">May 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r6_quote">Amazing to work with! Thank you so much for the beautiful photo corrections. Highly recommend!</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r6_project">Photo Color Correction — BELOVE PRODUCTION</span>
+        <span class="review-date">Feb 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r7_quote">Fast, exactly as agreed, professional. Recommended.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r7_project">Footwear 3D STL Project</span>
+        <span class="review-date">Feb 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-4">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r8_quote">Everything's great, on time and high quality, thank you.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r8_project">Card Box Layout Unfold</span>
+        <span class="review-date">Mar 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r9_quote">Everything done perfectly. Professional approach, great communication.</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r9_project">3D-Printed Keychain with NFC Tag</span>
+        <span class="review-date">Apr 2026</span>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-quote" data-i18n="reviews.r10_quote">The task was completed very well and precisely! Recommended!</p>
+      <div class="review-footer">
+        <span class="review-project" data-i18n="reviews.r10_project">Stage Floor City Scenography</span>
+        <span class="review-date">Apr 2026</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -723,6 +881,166 @@ function updateComets() {
   }
 }
 
+// ─── FLYING SCOUT SHIP ───
+// A rare, small ship that fully crosses the screen — unlike the comets
+// above, which fade out partway through their path, this one flies edge
+// to edge and only fades in/out right at the very start and end.
+const shipSVG = `<svg width="680" height="420" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="shipHullShade" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#f6f7f9"/>
+<stop offset="55%" stop-color="#d9dbe0"/>
+<stop offset="100%" stop-color="#aeb2ba"/>
+</linearGradient>
+<linearGradient id="shipTrailCore" x1="100%" y1="0%" x2="0%" y2="0%">
+<stop offset="0%" stop-color="#fff6e6" stop-opacity="0.95"/>
+<stop offset="35%" stop-color="#ffcf8a" stop-opacity="0.8"/>
+<stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="shipTrailHalo" x1="100%" y1="0%" x2="0%" y2="0%">
+<stop offset="0%" stop-color="#ff9d3d" stop-opacity="0.35"/>
+<stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-25 460 200)">
+<path d="M345,169 L345,185 L140,180 Z" fill="url(#shipTrailHalo)"/>
+<path d="M345,197 L345,213 L140,208 Z" fill="url(#shipTrailHalo)"/>
+<path d="M345,174 L345,180 L160,177 Z" fill="url(#shipTrailCore)"/>
+<path d="M345,202 L345,208 L160,205 Z" fill="url(#shipTrailCore)"/>
+<path d="M445,180 L360,148 L425,188 Z" fill="#d7d9dd" stroke="#9a9ea6" stroke-width="0.75"/>
+<path d="M445,200 L360,232 L425,192 Z" fill="#d7d9dd" stroke="#9a9ea6" stroke-width="0.75"/>
+<rect x="345" y="170" width="58" height="14" rx="7" fill="#c7cad0" stroke="#8b8e94" stroke-width="1"/>
+<rect x="345" y="198" width="58" height="14" rx="7" fill="#c7cad0" stroke="#8b8e94" stroke-width="1"/>
+<ellipse cx="400" cy="177" rx="4" ry="8" fill="#0d0d0f"/>
+<ellipse cx="400" cy="205" rx="4" ry="8" fill="#0d0d0f"/>
+<path d="M525,190 Q490,155 430,172 Q400,180 390,190 Q400,200 430,208 Q490,225 525,190 Z" fill="url(#shipHullShade)" stroke="#9a9ea6" stroke-width="0.75"/>
+<path d="M420,196 Q470,213 520,193 Q470,222 415,204 Z" fill="#000000" opacity="0.12"/>
+<path d="M512,180 Q494,164 470,174 Q494,188 512,184 Z" fill="#0b0b0e" stroke="#2a2a30" stroke-width="0.5"/>
+<path d="M500,170 Q484,166 472,172" stroke="#5a6b78" stroke-width="1.5" fill="none" opacity="0.6"/>
+</g>
+</svg>`;
+
+const shipTexture = new THREE.Texture();
+shipTexture.minFilter = THREE.LinearFilter;
+shipTexture.magFilter = THREE.LinearFilter;
+shipTexture.generateMipmaps = false;
+let shipTextureReady = false;
+const shipImg = new Image();
+shipImg.onload = () => {
+  shipTexture.image = shipImg;
+  shipTexture.needsUpdate = true;
+  shipTextureReady = true;
+  console.log('Scout ship texture ready.');
+};
+shipImg.onerror = (e) => {
+  console.error('Scout ship texture failed to load:', e);
+};
+shipImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(shipSVG);
+
+const activeShips = [];
+let shipInFlight = false;
+
+// The artwork itself is drawn banked at -25°, so its "nose" points up-and-
+// right rather than straight along the local +x axis. To rotate the sprite
+// so the nose always leads the real direction of travel, we have to correct
+// for that baked-in bank angle rather than assuming 0°.
+const SHIP_BAKED_ANGLE = 25 * Math.PI / 180;
+
+function spawnScoutShip() {
+  if (!shipTextureReady || shipInFlight) return;
+  shipInFlight = true;
+  console.log('Scout ship launched.');
+
+  const material = new THREE.SpriteMaterial({ map: shipTexture, transparent: true, opacity: 0, depthWrite: false });
+  const sprite = new THREE.Sprite(material);
+
+  const shipWidth = 1.5;
+  const shipHeight = shipWidth * (420 / 680);
+  sprite.scale.set(shipWidth, shipHeight, 1);
+
+  const depth = -1 - Math.random() * 2; // varies the flight plane a bit for depth variety
+  const distance = camera.position.z - depth;
+  const vFov = camera.fov * Math.PI / 180;
+  const visibleHeight = 2 * Math.tan(vFov / 2) * distance;
+  const visibleWidth = visibleHeight * camera.aspect;
+
+  // Pick a random point the flight path will pass through (roughly within
+  // view), then a fully random direction — this lets the ship enter and
+  // exit from ANY edge/angle, not just left-right.
+  const throughX = (Math.random() - 0.5) * visibleWidth;
+  const throughY = (Math.random() - 0.5) * visibleHeight;
+  const angle = Math.random() * Math.PI * 2;
+  const dirX = Math.cos(angle);
+  const dirY = Math.sin(angle);
+  const reach = visibleWidth + visibleHeight; // generous — guarantees start/end are off-screen
+
+  const startX = throughX - dirX * reach;
+  const startY = throughY - dirY * reach;
+  const endX = throughX + dirX * reach;
+  const endY = throughY + dirY * reach;
+
+  // Rotate the sprite so its baked nose direction matches the real
+  // straight-line travel angle, instead of just mirroring it.
+  sprite.material.rotation = angle - SHIP_BAKED_ANGLE;
+  sprite.position.set(startX, startY, depth);
+  scene.add(sprite);
+
+  activeShips.push({
+    sprite, startX, startY, endX, endY, dirX, dirY,
+    duration: 9000 + Math.random() * 5000,
+    startTime: Date.now(),
+    wobbleOffset: Math.random() * Math.PI * 2
+  });
+}
+
+function updateShips() {
+  for (let i = activeShips.length - 1; i >= 0; i--) {
+    const ship = activeShips[i];
+    const elapsed = Date.now() - ship.startTime;
+    const progress = Math.min(elapsed / ship.duration, 1);
+
+    // Gentle wobble applied perpendicular to the actual travel direction,
+    // so it never fights the straight-line path or looks bent off-course.
+    const perpX = -ship.dirY;
+    const perpY = ship.dirX;
+    const wobble = Math.sin(progress * Math.PI * 2 + ship.wobbleOffset) * 0.12;
+
+    ship.sprite.position.x = ship.startX + (ship.endX - ship.startX) * progress + perpX * wobble;
+    ship.sprite.position.y = ship.startY + (ship.endY - ship.startY) * progress + perpY * wobble;
+
+    // Only fade at the very start/end of the crossing — full opacity the
+    // rest of the way, so it visibly travels the whole width of the screen.
+    const fadeZone = 0.08;
+    let opacity;
+    if (progress < fadeZone) opacity = progress / fadeZone;
+    else if (progress > 1 - fadeZone) opacity = (1 - progress) / fadeZone;
+    else opacity = 1;
+    ship.sprite.material.opacity = opacity;
+
+    if (progress >= 1) {
+      scene.remove(ship.sprite);
+      ship.sprite.material.dispose();
+      activeShips.splice(i, 1);
+      shipInFlight = false;
+    }
+  }
+}
+
+function scheduleShipCheck() {
+  if (Math.random() < 0.15) { spawnScoutShip(); }
+  setTimeout(scheduleShipCheck, 4000);
+}
+// Guaranteed first flight ~3s after the texture is ready, purely so it's
+// easy to confirm the effect is working without waiting on the random
+// schedule below. Remove this block once you've confirmed it's visible.
+const firstFlightCheck = setInterval(() => {
+  if (shipTextureReady) {
+    clearInterval(firstFlightCheck);
+    setTimeout(spawnScoutShip, 1000);
+  }
+}, 200);
+scheduleShipCheck();
+
 // Mouse movement effect on stars
 let targetX = 0, targetY = 0;
 window.addEventListener('mousemove', (e) => {
@@ -736,6 +1054,7 @@ window.addEventListener('mousemove', (e) => {
     starsMesh.rotation.x += (targetY - starsMesh.rotation.x) * 0.05;
     starsMesh.rotation.y += (targetX - starsMesh.rotation.y) * 0.05;
     updateComets();
+    updateShips();
     renderer.render(scene, camera);
   }
   animate();
@@ -905,6 +1224,9 @@ window.addEventListener('mousemove', (e) => {
   );
 
   // ─ Mouse-track effect — the model gently turns to follow the cursor
+  // Starts rotated 45° around the vertical axis on load, then the mouse-track
+  // sway happens on top of that base angle rather than around a flat 0°.
+  const MODEL_BASE_ROTATION_Y = THREE.MathUtils.degToRad(-22.5);
   let mvTargetX = 0, mvTargetY = 0;
   let mvRotX = 0, mvRotY = 0;
   window.addEventListener('mousemove', (e) => {
@@ -918,7 +1240,7 @@ window.addEventListener('mousemove', (e) => {
     mvRotY += (mvTargetX * 0.6 - mvRotY) * 0.06;
     mvRotX += (mvTargetY * 0.3 - mvRotX) * 0.06;
 
-    modelGroup.rotation.y = mvRotY + Math.sin(Date.now() * 0.0002) * 0.05;
+    modelGroup.rotation.y = MODEL_BASE_ROTATION_Y + mvRotY + Math.sin(Date.now() * 0.0002) * 0.05;
     modelGroup.rotation.x = mvRotX;
 
     // Slow twinkle on the rim/star lights so highlights shimmer like starlight
@@ -1041,6 +1363,7 @@ const I18N = {
     "nav.home": "Головна",
     "nav.services": "Послуги",
     "nav.pipeline": "Процес",
+    "nav.reviews": "Відгуки",
     "nav.gallery": "Галерея",
     "nav.contact": "Контакти",
     "hero.eyebrow": "// 3D Художник та Фрилансер",
@@ -1071,6 +1394,33 @@ const I18N = {
     "services.tools_label": "Інструменти",
     "services.software_stack": "СОФТВЕР-",
     "services.software_stack_em": "СТЕК",
+    "reviews.label": "02.5 — Відгуки клієнтів",
+    "reviews.title": "ВІДГУКИ",
+    "reviews.title_em": "КЛІЄНТІВ",
+    "reviews.stat_rating": "Середній рейтинг",
+    "reviews.stat_projects": "Завершених проєктів",
+    "reviews.stat_success": "Рівень успішності",
+    "reviews.source_link": "Всі відгуки на Freelancehunt →",
+    "reviews.r1_project": "Переведення 3D-скану в 2D-лекало для різання",
+    "reviews.r1_quote": "Робота виконана бездоганно і в найкоротші терміни. Виконавець не лише якісно виконав завдання, а й детально відповів на всі наші запитання, надав корисні рекомендації та звернув увагу на важливі нюанси, які допоможуть нам у подальшій роботі. Дуже компетентний, відповідальний і уважний фахівець, який справді чудово знає свою справу. Повністю задоволені співпрацею і щиро рекомендуємо цього фахівця всім, хто цінує професіоналізм і якість.",
+    "reviews.r2_project": "Blender 5.0 — репетиторство",
+    "reviews.r2_quote": "Все чудово. Миттєвий контакт. Рекомендую.",
+    "reviews.r3_project": "Три завдання у Blender",
+    "reviews.r3_quote": "Швидко та якісно виконав роботу. Дуже вдячна за допомогу!",
+    "reviews.r4_project": "Органайзер для пензлів у вигляді черепа (3D-друк)",
+    "reviews.r4_quote": "Гарна робота, оперативність. Дякую!",
+    "reviews.r5_project": "Дизайн комерційного приміщення перукарні",
+    "reviews.r5_quote": "Відмінна робота — швидко, у строки, без затримок, якісно.",
+    "reviews.r6_project": "Кольорокорекція фото — BELOVE PRODUCTION",
+    "reviews.r6_quote": "Дивовижно працювати з вами! Велике дякую за красиві виправлення фотографій. Наполегливо рекомендую!",
+    "reviews.r7_project": "Проєкт взуття 3D STL",
+    "reviews.r7_quote": "Швидко, згідно з домовленостями, професійно. Рекомендую.",
+    "reviews.r8_project": "Розгортка коробки для карток",
+    "reviews.r8_quote": "Все супер, вчасно та якісно, дякую.",
+    "reviews.r9_project": "3D-друкований брелок з NFC-міткою",
+    "reviews.r9_quote": "Все виконано ідеально. Професійний підхід, гарна комунікація.",
+    "reviews.r10_project": "Місто на підлозі сцени",
+    "reviews.r10_quote": "Завдання виконано дуже якісно та чітко! Рекомендую!",
     "pipeline.label": "03 — Мій стандарт 3D-процесу",
     "pipeline.title": "ВИРОБНИЧИЙ",
     "pipeline.title_em": "ПАЙПЛАЙН",
@@ -1098,6 +1448,7 @@ const I18N = {
     "nav.home": "Home",
     "nav.services": "Services",
     "nav.pipeline": "Pipeline",
+    "nav.reviews": "Reviews",
     "nav.gallery": "Gallery",
     "nav.contact": "Contact",
     "hero.eyebrow": "// 3D Artist & Freelancer",
@@ -1128,6 +1479,33 @@ const I18N = {
     "services.tools_label": "Tools",
     "services.software_stack": "SOFTWARE",
     "services.software_stack_em": "STACK",
+    "reviews.label": "02.5 — What Clients Say",
+    "reviews.title": "CLIENT",
+    "reviews.title_em": "REVIEWS",
+    "reviews.stat_rating": "Average Rating",
+    "reviews.stat_projects": "Completed Projects",
+    "reviews.stat_success": "Success Rate",
+    "reviews.source_link": "View all reviews on Freelancehunt →",
+    "reviews.r1_project": "3D Scan → 2D Cutting Pattern Conversion",
+    "reviews.r1_quote": "The work was done flawlessly and in record time. He didn't just complete the task well — he answered every question in detail, gave useful recommendations, and pointed out important nuances that will help going forward. A highly competent, responsible, and attentive specialist who really knows his craft. Fully satisfied and happy to recommend him to anyone who values professionalism and quality.",
+    "reviews.r2_project": "Blender 5.0 — Tutoring Session",
+    "reviews.r2_quote": "Everything's great. Instant contact. Recommended.",
+    "reviews.r3_project": "Three Blender Tasks",
+    "reviews.r3_quote": "Fast and high-quality work. Very grateful for the help!",
+    "reviews.r4_project": "Skull-Shaped Brush Organizer (3D Print)",
+    "reviews.r4_quote": "Good work, fast turnaround. Thank you!",
+    "reviews.r5_project": "Hair Salon — Commercial Interior Design",
+    "reviews.r5_quote": "Excellent work — fast, on time, no delays, high quality.",
+    "reviews.r6_project": "Photo Color Correction — BELOVE PRODUCTION",
+    "reviews.r6_quote": "Amazing to work with! Thank you so much for the beautiful photo corrections. Highly recommend!",
+    "reviews.r7_project": "Footwear 3D STL Project",
+    "reviews.r7_quote": "Fast, exactly as agreed, professional. Recommended.",
+    "reviews.r8_project": "Card Box Layout Unfold",
+    "reviews.r8_quote": "Everything's great, on time and high quality, thank you.",
+    "reviews.r9_project": "3D-Printed Keychain with NFC Tag",
+    "reviews.r9_quote": "Everything done perfectly. Professional approach, great communication.",
+    "reviews.r10_project": "Stage Floor City Scenography",
+    "reviews.r10_quote": "The task was completed very well and precisely! Recommended!",
     "pipeline.label": "03 — My 3D Workflow Standard",
     "pipeline.title": "PRODUCTION",
     "pipeline.title_em": "PIPELINE",
@@ -1155,6 +1533,7 @@ const I18N = {
     "nav.home": "Главная",
     "nav.services": "Услуги",
     "nav.pipeline": "Процесс",
+    "nav.reviews": "Отзывы",
     "nav.gallery": "Галерея",
     "nav.contact": "Контакты",
     "hero.eyebrow": "// 3D Художник и Фрилансер",
@@ -1185,6 +1564,33 @@ const I18N = {
     "services.tools_label": "Инструменты",
     "services.software_stack": "СОФТВЕР-",
     "services.software_stack_em": "СТЕК",
+    "reviews.label": "02.5 — Отзывы клиентов",
+    "reviews.title": "ОТЗЫВЫ",
+    "reviews.title_em": "КЛИЕНТОВ",
+    "reviews.stat_rating": "Средний рейтинг",
+    "reviews.stat_projects": "Завершённых проектов",
+    "reviews.stat_success": "Процент успеха",
+    "reviews.source_link": "Все отзывы на Freelancehunt →",
+    "reviews.r1_project": "Перевод 3D-скана в 2D-лекало для резки",
+    "reviews.r1_quote": "Работа была выполнена безупречно и в кратчайшие сроки. Исполнитель не только качественно выполнил поставленную задачу, но и подробно ответил на все наши вопросы, предоставил полезные рекомендации и обратил внимание на важные нюансы, которые помогут нам в дальнейшей работе. Очень компетентный, ответственный и внимательный специалист, который действительно прекрасно знает своё дело. Полностью удовлетворены сотрудничеством и искренне рекомендуем этого специалиста всем, кто ценит профессионализм и качество.",
+    "reviews.r2_project": "Blender 5.0 — репетиторство",
+    "reviews.r2_quote": "Все в порядке. Мгновенный контакт. Рекомендую.",
+    "reviews.r3_project": "Три задания в Blender",
+    "reviews.r3_quote": "Быстро и качественно выполнил работу. Очень благодарна за помощь!",
+    "reviews.r4_project": "Органайзер для кистей в виде черепа (3D-печать)",
+    "reviews.r4_quote": "Хорошая работа, оперативность. Спасибо!",
+    "reviews.r5_project": "Дизайн коммерческого помещения парикмахерской",
+    "reviews.r5_quote": "Отличная работа — быстро, в сроки, без задержек, качественно.",
+    "reviews.r6_project": "Цветокоррекция фото — BELOVE PRODUCTION",
+    "reviews.r6_quote": "Удивительно работать с вами! Большое спасибо за красивые исправления фотографий. Настоятельно рекомендую!",
+    "reviews.r7_project": "Проект обуви 3D STL",
+    "reviews.r7_quote": "Быстро, согласно договорённостям, профессионально. Рекомендую.",
+    "reviews.r8_project": "Разворот коробки для карточек",
+    "reviews.r8_quote": "Все супер, вовремя и качественно, спасибо.",
+    "reviews.r9_project": "3D-печатный брелок с NFC-меткой",
+    "reviews.r9_quote": "Всё выполнено идеально. Профессиональный подход, хорошая коммуникация.",
+    "reviews.r10_project": "Город на полу сцены",
+    "reviews.r10_quote": "Задание выполнено очень качественно и чётко! Рекомендую!",
     "pipeline.label": "03 — Мой стандарт 3D-процесса",
     "pipeline.title": "ПРОИЗВОДСТВЕННЫЙ",
     "pipeline.title_em": "ПАЙПЛАЙН",
