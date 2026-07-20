@@ -176,6 +176,7 @@
     --upwork-green: #14a800;
     --freelancehunt-yellow: #ffcc00;
     --behance-blue: #0057ff;
+    --sketchfab-blue: #1caad9;
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -233,20 +234,23 @@
   .btn-primary { background: #fff; border-color: #fff; color: #000; }
 
   .profiles-row { margin-top: 64px; display: flex; gap: 20px; flex-wrap: wrap; opacity: 0; animation: fadeSlideUp 0.8s 1.2s ease forwards; }
-  .profile-link { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--text-primary); padding: 10px 20px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s; position: relative; background: rgba(255,255,255,0.05); }
-  .profile-link::before { content: '//'; margin-right: 10px; opacity: 1; font-weight: 700; font-size: 0.95rem; display: inline-block; transform: translateY(1px); }
+  .profile-link { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--text-primary); padding: 10px 20px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s; position: relative; background: rgba(255,255,255,0.05); display: inline-flex; align-items: center; gap: 9px; }
+  .profile-icon { width: 15px; height: 15px; flex-shrink: 0; transition: fill 0.3s; }
   .profile-link.upwork:hover { color: #fff; border-color: var(--upwork-green); background: var(--upwork-green); box-shadow: 0 0 15px rgba(20, 168, 0, 0.4); }
-  .profile-link.upwork::before { color: var(--upwork-green); }
-  .profile-link.freelancehunt::before { color: var(--freelancehunt-yellow); }
-  .profile-link.behance::before { color: var(--behance-blue); }
-  .profile-link.youtube::before { color: #ff0000; }
-  .profile-link.upwork:hover::before { color: #fff; }
-  .profile-link.freelancehunt:hover::before { color: #000; }
-  .profile-link.behance:hover::before { color: #fff; }
-  .profile-link.youtube:hover::before { color: #fff; }
+  .profile-link.upwork .profile-icon { fill: var(--upwork-green); }
+  .profile-link.freelancehunt .profile-icon { fill: var(--freelancehunt-yellow); }
+  .profile-link.behance .profile-icon { fill: var(--behance-blue); }
+  .profile-link.youtube .profile-icon { fill: #ff0000; }
+  .profile-link.sketchfab .profile-icon { fill: var(--sketchfab-blue); }
+  .profile-link.upwork:hover .profile-icon { fill: #fff; }
+  .profile-link.freelancehunt:hover .profile-icon { fill: #000; }
+  .profile-link.behance:hover .profile-icon { fill: #fff; }
+  .profile-link.youtube:hover .profile-icon { fill: #fff; }
+  .profile-link.sketchfab:hover .profile-icon { fill: #fff; }
   .profile-link.freelancehunt:hover { color: #000; border-color: var(--freelancehunt-yellow); background: var(--freelancehunt-yellow); box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
   .profile-link.behance:hover { color: #fff; border-color: var(--behance-blue); background: var(--behance-blue); box-shadow: 0 0 15px rgba(0, 87, 255, 0.4); }
   .profile-link.youtube:hover { color: #fff; border-color: #ff0000; background: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.35); }
+  .profile-link.sketchfab:hover { color: #fff; border-color: var(--sketchfab-blue); background: var(--sketchfab-blue); box-shadow: 0 0 15px rgba(28, 170, 217, 0.4); }
 
   .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 10; opacity: 0; animation: fadeSlideUp 0.8s 1.6s ease forwards; }
   .scroll-indicator span { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
@@ -280,13 +284,34 @@
   .reviews-source-link { margin-left: auto; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); text-decoration: none; border-bottom: 1px solid rgba(255,106,0,0.4); padding-bottom: 2px; transition: color 0.3s, border-color 0.3s; }
   .reviews-source-link:hover { color: var(--neon-orange); border-color: var(--neon-orange); }
   .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
-  .review-card { padding: 32px; border-left: 1px solid rgba(255,106,0,0.2); background: rgba(255,255,255,0.01); transition: all 0.3s; display: flex; flex-direction: column; gap: 18px; }
-  .review-card:hover { background: rgba(255,106,0,0.03); border-left-color: rgba(255,106,0,0.5); }
+  .review-card { padding: 32px; position: relative; border: 1px solid rgba(0,229,255,0.15); background: linear-gradient(160deg, rgba(0,229,255,0.03), rgba(255,106,0,0.02)); transition: all 0.35s; display: flex; flex-direction: column; gap: 18px; cursor: pointer; }
+  .review-card::before, .review-card::after { content: ''; position: absolute; width: 16px; height: 16px; border: 1.5px solid rgba(0,229,255,0.5); transition: all 0.3s; pointer-events: none; }
+  .review-card::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .review-card::after { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+  .review-card:hover { background: linear-gradient(160deg, rgba(0,229,255,0.07), rgba(255,106,0,0.04)); border-color: rgba(0,229,255,0.4); box-shadow: 0 0 30px rgba(0,229,255,0.12), inset 0 0 24px rgba(0,229,255,0.04); transform: translateY(-3px); }
+  .review-card:hover::before, .review-card:hover::after { width: 22px; height: 22px; border-color: var(--neon-orange); }
+  .review-expand-hint { position: absolute; top: 16px; right: 18px; font-size: 0.9rem; color: rgba(255,255,255,0.2); opacity: 0; transition: opacity 0.3s, color 0.3s; pointer-events: none; }
+  .review-card:hover .review-expand-hint { opacity: 1; color: var(--neon-orange); }
   .review-stars { color: var(--neon-orange); font-size: 0.9rem; letter-spacing: 3px; }
-  .review-quote { font-family: var(--font-body); font-size: 1.05rem; color: #ded8d0; line-height: 1.6; font-weight: 600; flex: 1; }
+  .review-quote { font-family: var(--font-body); font-size: 1.05rem; color: #ded8d0; line-height: 1.6; font-weight: 600; flex: 1; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
   .review-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
   .review-project { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); opacity: 0.85; }
   .review-date { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); white-space: nowrap; }
+
+  .review-modal { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(2,2,2,0.86); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .review-modal.active { opacity: 1; pointer-events: auto; }
+  .review-modal-panel { position: relative; max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 52px 44px 40px; background: linear-gradient(160deg, rgba(10,10,12,0.98), rgba(20,14,8,0.98)); border: 1px solid rgba(0,229,255,0.3); box-shadow: 0 0 60px rgba(0,229,255,0.15), 0 20px 60px rgba(0,0,0,0.6); transform: scale(0.94) translateY(10px); transition: transform 0.3s; }
+  .review-modal.active .review-modal-panel { transform: scale(1) translateY(0); }
+  .review-modal-panel::before, .review-modal-panel::after { content: ''; position: absolute; width: 24px; height: 24px; border: 1.5px solid var(--neon-orange); pointer-events: none; }
+  .review-modal-panel::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .review-modal-panel::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+  .review-modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--text-primary); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: all 0.3s; }
+  .review-modal-close:hover { background: var(--neon-orange); border-color: var(--neon-orange); color: #000; transform: rotate(90deg); }
+  .review-modal-stars { color: var(--neon-orange); font-size: 1.1rem; letter-spacing: 4px; margin-bottom: 20px; }
+  .review-modal-quote { font-family: var(--font-body); font-size: 1.25rem; line-height: 1.75; color: #f2ede4; font-weight: 600; margin-bottom: 28px; }
+  .review-modal-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 10px; }
+  .review-modal-project { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neon-orange); }
+  .review-modal-date { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
 
   #pipeline { padding: 140px 8vw; position: relative; }
   .pipeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 60px; }
@@ -354,6 +379,8 @@
     .reviews-grid { grid-template-columns: 1fr; }
     .reviews-meta { gap: 28px; }
     .reviews-source-link { margin-left: 0; }
+    .review-modal-panel { padding: 44px 24px 28px; }
+    .review-modal-quote { font-size: 1.05rem; }
     .gallery-grid { grid-template-columns: 1fr 1fr; }
     .gallery-item:first-child { grid-column: span 2; }
     .contacts-layout { grid-template-columns: 1fr; gap: 48px; }
@@ -425,10 +452,11 @@
     <a href="offer.html" class="btn btn-primary" data-i18n="hero.btn_contact">Contact</a>
   </div>
   <div class="profiles-row">
-    <a href="https://www.upwork.com/freelancers/~01f5c09465b2df56f2?mp_source=share" target="_blank" class="profile-link upwork">Upwork</a>
-    <a href="https://freelancehunt.com/freelancer/topazonanton.html" target="_blank" class="profile-link freelancehunt">Freelancehunt</a>
-    <a href="https://www.behance.net/blenderizm" target="_blank" class="profile-link behance">Behance</a>
-    <a href="https://www.youtube.com/@Blenderizm" target="_blank" class="profile-link youtube">YouTube</a>
+    <a href="https://www.upwork.com/freelancers/~01f5c09465b2df56f2?mp_source=share" target="_blank" class="profile-link upwork"><svg class="profile-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>Upwork</a>
+    <a href="https://freelancehunt.com/freelancer/topazonanton.html" target="_blank" class="profile-link freelancehunt"><svg class="profile-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5,3 H9 V21 H5 Z M9,3 H20 V8 H9 Z M9,11 H17 V16 H9 Z"/></svg>Freelancehunt</a>
+    <a href="https://www.behance.net/blenderizm" target="_blank" class="profile-link behance"><svg class="profile-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg>Behance</a>
+    <a href="https://www.youtube.com/@Blenderizm" target="_blank" class="profile-link youtube"><svg class="profile-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+    <a href="https://sketchfab.com/blenderizm/models" target="_blank" class="profile-link sketchfab"><svg class="profile-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.3 0A11.983 11.983 0 0 0 .037 11a13.656 13.656 0 0 0 0 2 11.983 11.983 0 0 0 11.29 11h1.346a12.045 12.045 0 0 0 11.3-11.36 13.836 13.836 0 0 0 0-1.7A12.049 12.049 0 0 0 12.674 0zM15 6.51l2.99 1.74s-6.064 3.24-6.084 3.24S5.812 8.27 5.8 8.26l2.994-1.77 2.992-1.76zm-6.476 5.126L11 13v5.92l-2.527-1.4-2.46-1.43v-5.76zm9.461 1.572v2.924L15.5 17.574 13 19.017v-6.024l2.489-1.345 2.5-1.355z"/></svg>Sketchfab</a>
   </div>
   <div class="scroll-indicator">
     <div class="scroll-line"></div>
@@ -616,6 +644,18 @@
   </div>
 </section>
 
+<div class="review-modal" id="reviewModal">
+  <div class="review-modal-panel">
+    <button class="review-modal-close" id="reviewModalClose" aria-label="Close">&times;</button>
+    <div class="review-modal-stars">★★★★★</div>
+    <p class="review-modal-quote" id="reviewModalQuote"></p>
+    <div class="review-modal-footer">
+      <span class="review-modal-project" id="reviewModalProject"></span>
+      <span class="review-modal-date" id="reviewModalDate"></span>
+    </div>
+  </div>
+</div>
+
 <section class="section" id="pipeline">
   <div class="section-glow" style="top:200px;right:-100px;"></div>
   <div class="section-header reveal">
@@ -713,7 +753,7 @@
 
     <div class="contact-info reveal" style="display:flex; flex-direction:column; gap:24px; padding:44px; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);">
       <h3 style="font-size:1.35rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--neon-orange);">Project Offers</h3>
-      <p style="color:var(--text-muted); line-height:1.8; max-width:680px;">The project request form now lives on a separate offer page. Clients can submit a proposal, and the request will be saved locally and open an email draft to <strong>blenderizm@gmail.com</strong>.</p>
+      <p style="color:var(--text-muted); line-height:1.8; max-width:680px;">The project request form now lives on a separate offer page. Clients can submit a proposal, and open an email draft to <strong style="color:var(--neon-orange); font-weight:800;">blenderizm@gmail.com</strong>.</p>
       <a href="offer.html" class="btn btn-primary" style="border:none;cursor:none; max-width:220px;">Send offer</a>
       <p style="color:var(--text-muted); font-size:0.95rem;">This is the dedicated project offer flow for new client requests.</p>
     </div>
@@ -1325,6 +1365,52 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
   console.error('GSAP/ScrollTrigger failed to load — revealing sections without scroll animation.');
   revealAllImmediately();
 }
+
+// ─── REVIEW CARD EXPAND MODAL ───
+// Cards show a clamped preview; clicking one opens the full text in a
+// larger panel since the cards themselves are too small to read comfortably.
+(function () {
+  const modal = document.getElementById('reviewModal');
+  const modalQuote = document.getElementById('reviewModalQuote');
+  const modalProject = document.getElementById('reviewModalProject');
+  const modalDate = document.getElementById('reviewModalDate');
+  const modalClose = document.getElementById('reviewModalClose');
+  if (!modal) return;
+
+  function openReviewModal(card) {
+    const quoteEl = card.querySelector('.review-quote');
+    const projectEl = card.querySelector('.review-project');
+    const dateEl = card.querySelector('.review-date');
+    modalQuote.textContent = quoteEl ? quoteEl.textContent.trim() : '';
+    modalProject.textContent = projectEl ? projectEl.textContent.trim() : '';
+    modalDate.textContent = dateEl ? dateEl.textContent.trim() : '';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeReviewModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.review-card').forEach((card) => {
+    const hint = document.createElement('span');
+    hint.className = 'review-expand-hint';
+    hint.textContent = '⤢';
+    hint.setAttribute('aria-hidden', 'true');
+    card.appendChild(hint);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('click', () => openReviewModal(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReviewModal(card); }
+    });
+  });
+
+  modalClose.addEventListener('click', closeReviewModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeReviewModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReviewModal(); });
+})();
 
 // Mobile menu toggle
 const mobileToggle = document.getElementById('mobileToggle');
