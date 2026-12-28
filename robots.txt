@@ -24,4 +24,4 @@ Disallow: /
 User-agent: FacebookBot
 Disallow: /
 
-Sitemap: https://topazonanton.github.io/3DFreelancer-Blender/sitemap.xml
+Sitemap: https://blenderizm.github.io/3dartist/sitemap.xml

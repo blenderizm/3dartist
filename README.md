@@ -26,7 +26,7 @@ A professional portfolio and client engagement website for a freelance 3D artist
 ## Repository Structure
 
 ```text
-3DFreelancer/
+3dartist/
 ├── index.html               # Main portfolio landing page
 ├── offer.html               # Project quote request form
 ├── 404.html                 # Custom error page with navigation fallbacks
@@ -56,8 +56,8 @@ SEO is optimized through JSON-LD schema markup (Person, ProfessionalService, Web
 Clone the repository and open `index.html` in a browser:
 
 ```bash
-git clone https://github.com/topazonanton/3DFreelancer.git
-cd 3DFreelancer
+git clone https://github.com/blenderizm/3dartist.git
+cd 3dartist
 start index.html
 ```
 
@@ -91,4 +91,4 @@ This portfolio site is the proprietary work of Anton Topaz (Blenderizm). All 3D 
 
 ---
 **Website:** [blenderizm.com](https://blenderizm.com/)
-**Repository:** [github.com/topazonanton/3DFreelancer](https://github.com/topazonanton/3DFreelancer)
+**Repository:** [github.com/blenderizm/3dartist](https://github.com/blenderizm/3dartist)
